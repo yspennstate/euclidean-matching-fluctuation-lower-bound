@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo
 
+Zenodo: https://doi.org/10.5281/zenodo.24465762
+
 Let H_n be the minimum total length of a perfect matching of n independent uniform points in [0,1]^d, where d >= 2
 and n is even. There is a constant a_d > 0 such that, for all large n, every interval of length a_d n^(1/2-1/d) has
 probability at most 1/2 under the law of H_n, and the variance of H_n is at least a positive constant times n^(1-2/d). With the upper bound of Feng, the
