@@ -1,0 +1,450 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Fluctuations of Euclidean minimum matching]{Lower bounds for the fluctuations of Euclidean minimum matching in the unit cube}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Givat Ram, Jerusalem, Israel}
+\subjclass[2020]{Primary 60D05; Secondary 60C05, 60E15, 90C27}
+\keywords{minimum matching, random Euclidean optimization, fluctuations, variance lower bound, anti-concentration}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $H_n$ be the minimum total length of a perfect matching of $n$ independent uniform points in $[0,1]^d$, where
+$d\ge 2$ and $n$ is even. We show that there is a constant $a_d>0$ such that, for all large $n$, every interval of length
+$a_d n^{1/2-1/d}$ has probability
+at most $1/2$ under the law of $H_n$, and that the variance of $H_n$ is at least a positive constant times
+$n^{1-2/d}$. With the upper bound of Feng, the variance of $H_n$ is of order $n^{1-2/d}$, and in the plane $H_n$ has
+fluctuations of order one. This answers a question of Chatterjee and, for $d\ge3$, proves the variance lower bound
+suggested by Talagrand.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $d\ge2$, let $n$ be even, and let $X_1,\dots,X_n$ be independent random points, uniformly distributed in
+$[0,1]^d$. A perfect matching of $\{1,\dots,n\}$ is a partition into $n/2$ pairs. Its cost is the sum of the Euclidean
+distances $|X_i-X_j|$ over its pairs. Let $H_n$ be the minimum cost over all perfect matchings. The
+quantity $H_n$ is one of the classical Euclidean functionals of random point sets. Its mean is of order $n^{1-1/d}$;
+Feng \cite[Section~1.2]{Feng} gives the book of Yukich \cite{Yuk98} as the standard reference, and Chatterjee
+\cite[Section~2.1]{Cha19} points to the monograph of Steele \cite{Ste97} for laws of large numbers and concentration
+inequalities for problems of this kind.
+
+Upper bounds for the variance have a long history. When $d=2$, Rhee \cite{Rhe94} bounds $\Var(H_n)$ by a constant
+times $(\log n)^2$, as recorded in \cite[Section~11.5]{Tal95}. Talagrand \cite[Section~11.5]{Tal95} obtains bounds of
+order $n^{1-2/d}$ up to logarithmic factors when $d\ge3$. Feng \cite[Theorem~1.2]{Feng} removes the logarithmic factors and proves
+$\Var(H_n)\le K_0\, d\, n^{1-2/d}$ for every $d\ge2$, where $K_0$ is a universal constant.
+
+For lower bounds, in the discussion of the case $d\ge3$, Talagrand \cite[Section~11.5]{Tal95} remarks that a bound of
+the form $\Var(H_n)\ge \kappa_d n^{1-2/d}$ with $\kappa_d>0$ seems to be an exercise using, for example, the method of
+Rhee \cite{Rhe91}, and notes that this has not been checked. Rhee's paper proves a lower bound of the correct order
+for the fluctuations of the travelling salesman problem with uniform points in the unit square
+\cite[Section~2.1]{Cha19}. Chatterjee \cite{Cha19} gives a general method for lower bounds on fluctuations. For the
+travelling salesman problem with uniform points in $[0,1]^d$ it gives fluctuations of order at least $n^{1/2-1/d}$
+\cite[Theorem~2.3]{Cha19}. For minimum matching it applies to sampling densities in two classes $\mathcal P(d)$
+and $\mathcal P_+(d)$ defined in \cite[Definitions~1.5 and~1.6]{Cha19}. These classes contain familiar laws such as Gaussian and exponential
+distributions, but not uniform laws on compact sets, so the uniform law on the cube is not covered by \cite[Corollary~2.2]{Cha19}. Open problem (3) of \cite[Section~3]{Cha19} asks for a tight lower bound on the
+fluctuations of $H_n$ for uniform points in $[0,1]^d$.
+
+Following \cite[Definition~1.1]{Cha19}, a sequence of random variables $T_n$ has fluctuations of order at least
+$\delta_n$ if there are constants $c_1,c_2>0$ such that, for all large $n$, every interval $I$ of length at most
+$c_1\delta_n$ satisfies $\Prob(T_n\in I)\le 1-c_2$. Our main result is a bound on the concentration function of $H_n$.
+In it and below, a constant with subscript $d$ depends on $d$ only.
+
+\begin{theorem}\label{thm:main}
+For each $d\ge2$ there are a constant $C_d<\infty$ and an integer $n_d$, both depending only on $d$, such that for every even $n\ge n_d$, every
+$x\in\R$ and every $h\ge0$,
+\begin{equation}\label{eq:main}
+\Prob(x\le H_n\le x+h)\le C_d\bigl(n^{-1/2}+h\,n^{1/d-1/2}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:fluct}
+For each $d\ge2$ there are a constant $a_d>0$ and an integer $n'_d$, both depending only on $d$, such that for every even $n\ge n'_d$ and every
+interval $I$ of length $a_d n^{1/2-1/d}$ we have $\Prob(H_n\in I)\le 1/2$, and $\Var(H_n)\ge a_d^2 n^{1-2/d}/8$. In
+particular $H_n$ has fluctuations of order at least $n^{1/2-1/d}$ in the sense of \cite[Definition~1.1]{Cha19}.
+\end{corollary}
+
+By Feng's upper bound and Chebyshev's inequality, $|H_n-\E H_n|$ is at most a constant multiple of $n^{1/2-1/d}$
+with probability close to one. So the order in Corollary~\ref{cor:fluct} cannot be improved, and $\Var(H_n)$ is of
+exact order $n^{1-2/d}$. When $d=2$ the fluctuations of $H_n$ are of order one. Section~\ref{sec:var} gives a second
+proof of the variance bound, with an explicit constant, that does not pass through \eqref{eq:main}.
+
+The proof has two parts. Let $k=\lfloor n^{1/d}\rfloor$. Section~\ref{sec:local} studies eight points in one cell of
+side $1/k$. In a \emph{compact} arrangement they lie in a small ball around the centre of the cell. In a
+\emph{spread} arrangement they lie near the eight nonzero points of the planar grid $\{-1,0,1\}^2$, scaled to the
+cell. Whatever the points outside the cell are, the minimum cost with the spread arrangement exceeds the minimum cost
+with the compact one by at least $1/(512k)$. Section~\ref{sec:switch} shows that, conditionally on the rest of the
+sample, the cells whose points are in one of the two arrangements carry independent fair bits, and that there are of
+order $n$ such cells with high probability. The cost $H_n$ is then a function of these bits that increases by at
+least $1/(512k)$ whenever one of the bits changes from $0$ to $1$. Section~\ref{sec:proofs} bounds the probability that such a
+function lies in a short interval by following a uniformly random maximal chain of subsets; a theorem of
+Erd\H{o}s on families of sets without long chains \cite[Theorem~5]{Erd45}, from the paper on the Littlewood--Offord lemma,
+gives a bound of the same kind.
+
+\section{A local switch}\label{sec:local}
+
+For a finite family $P=(p_1,\dots,p_N)$ of points of $\R^d$ with $N$ even, let $L(P)$ be the minimum, over perfect
+matchings of the index set $\{1,\dots,N\}$, of the sum of $|p_i-p_j|$ over matched pairs. Coincident points are
+allowed. We write $P\cup Y$ for the concatenation of two families $P$ and $Y$.
+
+Let $\eps=1/1000$, let $Q=(-32,32)^d$, and let $v_1,\dots,v_8$ be the eight nonzero points of
+$\{-1,0,1\}^2\times\{0\}^{d-2}$, in a fixed order. Distinct points among them are at distance at least $1$, and
+$|v_i|\le\sqrt2$ for every $i$. We write $B(y,r)$ for the closed Euclidean ball of radius $r$ about the point $y$.
+
+\begin{lemma}\label{lem:switch}
+Let $z_1,\dots,z_8\in B(0,\eps)$, let $P^0=(z_1,\dots,z_8)$ and $P^1=(v_1+z_1,\dots,v_8+z_8)$, and let $Y$ be a finite
+family of points of $\R^d\setminus Q$ with an even number of members. Then
+\[
+L(P^1\cup Y)\ge L(P^0\cup Y)+\tfrac18 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\theta=3/2$. Every point of $P^1$ has norm at most $\sqrt2+\eps<\theta$. Every point $y=(y_1,\dots,y_d)$ of $Y$ satisfies
+$|y|\ge\max_l|y_l|\ge 32$.
+
+\emph{Step 1: in every minimum matching of $P^1\cup Y$, at most two pairs join a point of $P^1$ to a point of $Y$.}
+Suppose a minimum matching contains three such pairs $\{\xi_l,y^{(l)}\}$, $l=1,2,3$, with $\xi_l$ in $P^1$ and
+$y^{(l)}$ in $Y$, and let $u_l=y^{(l)}/|y^{(l)}|$. Since
+\[
+0\le |u_1+u_2+u_3|^2=3+2\sum_{l<l'}u_l\cdot u_{l'} ,
+\]
+some two of these unit vectors have inner product at least $-1/2$, that is, distance at most $\sqrt3$. Call the
+corresponding pairs $\{\xi,s u\}$ and $\{\xi',t u'\}$, where $u$ and $u'$ are unit vectors with $|u-u'|\le\sqrt3$ and
+$32\le s\le t$. Then
+\[
+|su-tu'|\le |su-su'|+|su'-tu'|\le\sqrt3\,s+(t-s).
+\]
+Replacing the pairs $\{\xi,su\}$ and $\{\xi',tu'\}$ by $\{\xi,\xi'\}$ and $\{su,tu'\}$ gives another perfect matching.
+The two removed pairs have total length at least $(s-\theta)+(t-\theta)$, and the two new pairs have total length at most
+$2\theta+\sqrt3\,s+t-s$. The cost therefore decreases by at least $(2-\sqrt3)s-4\theta\ge 32(2-\sqrt3)-6>0$, because
+$\sqrt3<7/4$. This contradicts minimality.
+
+\emph{Step 2.} Fix a minimum matching $\pi$ of $P^1\cup Y$ and let $q$ be the number of its pairs joining $P^1$ to $Y$.
+The remaining $8-q$ points of $P^1$ are matched among themselves, so $q$ is even, and $q\le2$ by Step~1. Let $\pi'$ be
+the matching of $P^0\cup Y$ with the same pairs of indices. We compare the costs of $\pi$ and $\pi'$ pair by pair.
+\begin{itemize}
+\item A pair inside $P^1$ joins $v_i+z_i$ and $v_j+z_j$ with $i\ne j$. Its length is at least $1-2\eps$ in $\pi$ and
+at most $2\eps$ in $\pi'$. There are $(8-q)/2\ge3$ such pairs.
+\item A pair joining $v_i+z_i$ to a point $y$ of $Y$ becomes the pair joining $z_i$ to $y$. Its length grows by at
+most $|v_i|\le\sqrt2$. There are $q\le 2$ such pairs.
+\item Pairs inside $Y$ are unchanged.
+\end{itemize}
+If $q=2$, the cost of $\pi'$ is at most $L(P^1\cup Y)-3(1-4\eps)+2\sqrt2$. If $q=0$, it is at most
+$L(P^1\cup Y)-4(1-4\eps)$. Since $3(1-4\eps)-2\sqrt2>2.988-2.829>1/8$, in both cases $L(P^0\cup Y)$, which is at most
+the cost of $\pi'$, is at most $L(P^1\cup Y)-1/8$.
+\end{proof}
+
+The lemma holds for every family $Y$ outside $Q$, with no condition on its size or position. This is what makes the
+bits of the next section act monotonically on $H_n$, whatever the configuration elsewhere. If the whole picture is
+mapped by $w\mapsto o+w/(64k)$, the cube $Q$ becomes an open cube of side $1/k$ centred at $o$ and all lengths are
+multiplied by $1/(64k)$, so the gap $1/8$ becomes
+\begin{equation}\label{eq:Delta}
+\Delta_k=\frac{1}{512k}.
+\end{equation}
+
+\section{Independent switches}\label{sec:switch}
+
+Fix $d\ge2$ and an even $n$, let $k=\lfloor n^{1/d}\rfloor$ and $M=k^d$, and partition $[0,1]^d$ into $M$ cubes
+$D_1,\dots,D_M$ of side $1/k$, each the product of half-open intervals except along the faces of $[0,1]^d$. Let $o_m$
+be the centre of $D_m$ and let $\phi_m(w)=o_m+w/(64k)$, so that $\phi_m$ maps $Q$ onto the interior of $D_m$.
+
+Let $A=(A_1,\dots,A_n)$ record the cell of each point, so that $X_j\in D_{A_j}$. Conditionally on $A$, the points $X_j$
+are independent and $X_j$ is uniform on $D_{A_j}$. Call a cell \emph{full} if it contains exactly eight sample points.
+For a full cell $D_m$, list its points in increasing order of their indices, $j_1<\dots<j_8$, and set
+$W_i=\phi_m^{-1}(X_{j_i})$. Conditionally on $A$, the vector $(W_1,\dots,W_8)$ is uniform on $Q^8$ up to a null set.
+Define the events
+\[
+\Omega^0_m=\{W_i\in B(0,\eps)\ \text{for } i=1,\dots,8\},\qquad
+\Omega^1_m=\{W_i\in B(v_i,\eps)\ \text{for } i=1,\dots,8\}.
+\]
+The balls $B(0,\eps)$ and $B(v_i,\eps)$ are disjoint, so $\Omega^0_m\cap\Omega^1_m=\emptyset$. The cell is
+\emph{active} if $\Omega^0_m\cup\Omega^1_m$ occurs. Its \emph{bit} is $\beta_m=1$ on $\Omega^1_m$ and $\beta_m=0$ on
+$\Omega^0_m$, and its residuals are $Z_i=W_i-\beta_m v_i\in B(0,\eps)$. Let $G$ be the number of active cells. Put
+\[
+b=\frac{|B(0,\eps)|}{64^d},
+\]
+where $|\cdot|$ here is Lebesgue measure. Conditionally on $A$ and on $D_m$ being full, each of $\Omega^0_m$ and
+$\Omega^1_m$ has probability $b^8$.
+
+Let $\mathcal F$ be the $\sigma$-field generated by $A$, the set of active cells, the positions of all sample points
+in cells that are not active, and the residuals of the active cells.
+
+\begin{lemma}\label{lem:bits}
+Conditionally on $\mathcal F$, the bits of the active cells are independent fair bits. Moreover $H_n=f(\beta)$ for a
+function $f$ of the bits, determined by $\mathcal F$, such that $f(\beta)-f(\beta')\ge\Delta_k$ whenever $\beta$ is
+obtained from $\beta'$ by changing one bit from $0$ to $1$.
+\end{lemma}
+
+\begin{proof}
+Conditionally on $A$, the families of points in different cells are independent, and in a full cell the vector
+$(W_1,\dots,W_8)$ is uniform on $Q^8$. The translation $(w_i)_{i\le 8}\mapsto(w_i+v_i)_{i\le8}$ maps $B(0,\eps)^8$
+onto $\prod_i B(v_i,\eps)$ and preserves Lebesgue measure. Hence, conditionally on $A$ and on a full cell being
+active, its bit is a fair bit independent of its residuals, and the residuals are uniform on $B(0,\eps)^8$ in both
+cases. Since the contents of different cells are conditionally independent given $A$, the bits of the active cells
+are independent fair bits conditionally on $\mathcal F$.
+
+Every sample point is a function of $\mathcal F$ and the bits, since a point of an active cell $D_m$ equals
+$\phi_m(Z_i+\beta_m v_i)$. So $H_n=f(\beta)$. Changing the bit of an active cell $D_m$ from $0$ to $1$ replaces its
+eight points $\phi_m(Z_i)$ by $\phi_m(v_i+Z_i)$ and leaves all other points in place. The other points lie in other
+cells, hence outside the interior of $D_m$, and their preimages under $\phi_m$ lie outside $Q$. Since $\phi_m$
+multiplies all distances by $1/(64k)$, Lemma~\ref{lem:switch} applied to the preimages gives the increment
+$\Delta_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:G}
+Let $\rho_d=2b^8/(e\cdot 8!)$. Then $\E G/n\to\rho_d$ as $n\to\infty$, and $\Var(G)\le4n$. Consequently there is an
+integer $n_d$ such that for every even $n\ge n_d$,
+\[
+\E G\ge \tfrac34\rho_d n\qquad\text{and}\qquad \Prob\bigl(G<\tfrac12\rho_d n\bigr)\le\frac{64}{\rho_d^2\,n}.
+\]
+\end{lemma}
+
+\begin{proof}
+A given cell is full with probability $\binom n8 M^{-8}(1-M^{-1})^{n-8}$, and a full cell is active with conditional
+probability $2b^8$. Hence
+\[
+\E G=2b^8 M\binom n8 M^{-8}\bigl(1-M^{-1}\bigr)^{n-8}.
+\]
+Since $M/n\to1$, the ratio of $M\binom n8M^{-8}$ to $n/8!$ tends to $1$, and $(1-M^{-1})^{n-8}\to e^{-1}$. So $\E
+G/n\to\rho_d$.
+
+The count $G$ is a function of the independent points $X_1,\dots,X_n$. If one point is moved, only the cell it leaves
+and the cell it enters can change their status, because in every other cell the set of sample points, their order by
+index and their positions are unchanged. Hence moving one point changes $G$ by at most $2$. Let $\mathcal
+X_j=\sigma(X_1,\dots,X_j)$ and $\Lambda_j=\E[G\mid\mathcal X_j]-\E[G\mid\mathcal X_{j-1}]$. Writing both conditional
+expectations as integrals over the remaining points, with the $j$-th point integrated in the second, shows that
+$|\Lambda_j|\le2$. The differences $\Lambda_j$ are orthogonal, so $\Var(G)=\sum_j\E \Lambda_j^2\le4n$. For $n$ large,
+$\E G\ge\frac34\rho_d n$, and Chebyshev's inequality gives $\Prob(G<\frac12\rho_d n)\le\Prob(|G-\E G|>\frac14\rho_d
+n)\le 64/(\rho_d^2 n)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:fluct}}\label{sec:proofs}
+
+\begin{lemma}\label{lem:anti}
+Let $g\ge1$ and $\Delta>0$, and let $f:\{0,1\}^g\to\R$ satisfy $f(\beta)-f(\beta')\ge\Delta$ whenever $\beta$ is
+obtained from $\beta'$ by changing one coordinate from $0$ to $1$. If $\beta$ is uniform on $\{0,1\}^g$, then for
+every $x$ and every $h\ge0$,
+\[
+\Prob\bigl(x\le f(\beta)\le x+h\bigr)\le\Bigl(1+\frac h\Delta\Bigr)\sqrt{\frac{2}{g+1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Identify $\beta$ with the set $\{i:\beta_i=1\}$. Let $\tau$ be a uniform random permutation of $\{1,\dots,g\}$ and,
+independently, let $J$ be a binomial$(g,1/2)$ variable. The set $\{\tau(1),\dots,\tau(J)\}$ is uniform among subsets
+of $\{1,\dots,g\}$, so it has the law of $\beta$. For fixed $\tau$, the sets $T_j=\{\tau(1),\dots,\tau(j)\}$ with
+$0\le j\le g$ form a chain, and $f(T_{j+1})\ge f(T_j)+\Delta$. Hence at most $1+\lfloor h/\Delta\rfloor$ of the values
+$f(T_0),\dots,f(T_g)$ lie in $[x,x+h]$. Conditionally on $\tau$, the probability that $f(T_J)\in[x,x+h]$ is therefore
+at most $(1+h/\Delta)\max_j\Prob(J=j)$.
+
+It remains to bound the largest binomial probability. For $g=2\ell$,
+\[
+\binom{2\ell}{\ell}4^{-\ell}=\prod_{i=1}^\ell\Bigl(1-\frac1{2i}\Bigr)\le\exp\Bigl(-\frac12\sum_{i=1}^\ell\frac1i\Bigr)\le
+(\ell+1)^{-1/2}\le\sqrt{\frac{2}{g+1}},
+\]
+using $\sum_{i\le \ell}1/i\ge\log(\ell+1)$. For $g=2\ell+1$ the largest probability is
+\[
+\binom{2\ell+1}{\ell}2^{-2\ell-1}=\binom{2\ell}{\ell}4^{-\ell}\,\frac{2\ell+1}{2\ell+2}\le(\ell+1)^{-1/2}
+=\sqrt{\frac{2}{g+1}}. \qedhere
+\]
+\end{proof}
+
+The family of sets $\beta$ with $f(\beta)\in[x,x+h]$ contains no chain of more than $1+\lfloor h/\Delta\rfloor$
+members. By a theorem of Erd\H{o}s \cite[Theorem~5]{Erd45}, such a family has at most as many members as the
+$1+\lfloor h/\Delta\rfloor$ largest binomial coefficients together, which is at least as strong as the bound of
+Lemma~\ref{lem:anti}; the random-chain argument above is enough for our purpose.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge n_d$ be even, with $n_d$ from Lemma~\ref{lem:G}, and write $\rho=\rho_d$ and $\Delta=\Delta_k$. On the event
+$\{G\ge\rho n/2\}$, which is $\mathcal F$-measurable, Lemmas~\ref{lem:bits} and~\ref{lem:anti} give
+\[
+\Prob\bigl(x\le H_n\le x+h\bigm|\mathcal F\bigr)\le\Bigl(1+\frac h\Delta\Bigr)\sqrt{\frac{2}{G+1}}
+\le\bigl(1+512kh\bigr)\frac{2}{\sqrt{\rho n}} .
+\]
+We take expectations, add the bound of Lemma~\ref{lem:G} for the event $\{G<\rho n/2\}$, and use $k\le n^{1/d}$:
+\[
+\Prob(x\le H_n\le x+h)\le\frac{64}{\rho^2 n}+\frac{2}{\sqrt{\rho n}}+\frac{1024}{\sqrt\rho}\,h\,n^{1/d-1/2}.
+\]
+This is \eqref{eq:main} with $C_d=64\rho^{-2}+1024\rho^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fluct}]
+Let $a_d=1/(4C_d)$ and $n'_d=\max(n_d,16C_d^2)$. Let $n\ge n'_d$ be even and $h=a_d n^{1/2-1/d}$. For every interval
+$I=[x,x+h]$, inequality \eqref{eq:main} gives $\Prob(H_n\in I)\le C_dn^{-1/2}+C_da_d\le\frac14+\frac14$. Taking
+$I=[\E H_n-h/2,\E H_n+h/2]$ gives $\Prob(|H_n-\E H_n|>h/2)\ge1/2$, so $\Var(H_n)\ge h^2/8=a_d^2n^{1-2/d}/8$. The last
+statement is \cite[Definition~1.1]{Cha19} with $\delta_n=n^{1/2-1/d}$, $c_1=a_d$ and $c_2=1/2$.
+\end{proof}
+
+\section{A direct variance bound}\label{sec:var}
+
+\begin{proposition}\label{prop:var}
+For every even $n\ge n_d$, with $n_d$ and $\rho_d$ from Lemma~\ref{lem:G},
+\[
+\Var(H_n)\ge\frac{\E G}{4\,(512k)^2}\ge\frac{3\rho_d}{2^{22}}\,n^{1-2/d}.
+\]
+\end{proposition}
+
+\begin{proof}
+Condition on $\mathcal F$ and let $g=G$. If $g=0$ there is nothing to prove. Otherwise, by Lemma~\ref{lem:bits},
+$H_n=f(\beta)$ with $\beta$ uniform on $\{0,1\}^g$. For each coordinate,
+\[
+\Cov(f(\beta),\beta_i)=\tfrac14\bigl(\E[f(\beta)\mid\beta_i=1]-\E[f(\beta)\mid\beta_i=0]\bigr)\ge\tfrac14\Delta_k ,
+\]
+because changing coordinate $i$ from $0$ to $1$, with the other coordinates fixed, raises $f$ by at least $\Delta_k$.
+With $S=\sum_i\beta_i$ we get $\Cov(f(\beta),S)\ge g\Delta_k/4$, while $\Var(S)=g/4$. By the Cauchy--Schwarz
+inequality, $\Var(f(\beta))\ge\Cov(f(\beta),S)^2/\Var(S)\ge g\Delta_k^2/4$. Hence
+$\Var(H_n)\ge\E[\Var(H_n\mid\mathcal F)]\ge\Delta_k^2\,\E G/4$. The second inequality follows from $\E G\ge\frac34\rho_d
+n$, from $k\le n^{1/d}$ and from $512^2=2^{18}$.
+\end{proof}
+
+\begin{remark}
+The constants are far from optimal; only the positivity of $\rho_d$ matters. Of the uniform law the proof uses only
+that all cells have the same probability and that, given the allocation of points to cells, the points of a cell are
+uniform in it. The matching upper bound $\Var(H_n)\le K_0\,d\,n^{1-2/d}$ is \cite[Theorem~1.2]{Feng}.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent
+memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results,
+coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain
+paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.\ 101041711), by the Simons Foundation
+(as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning), by Heights Labs, by
+Convex Nexus Capital, and by the Israel Science Foundation (grants 2258/19 and 4101/25).
+
+\section*{Code and data availability}
+
+The paper uses no data. The Python script in the directory \texttt{checks} of the paper's repository verifies, in
+exact rational arithmetic, the two numerical inequalities used in Lemma~\ref{lem:switch} and the binomial bound of
+Lemma~\ref{lem:anti} for $1\le g\le 2000$.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on proving open problems with AI systems. The argument and the
+computer check were developed with AI systems (OpenAI Codex and Anthropic Claude agents), which also drafted the text.
+The question is due to Chatterjee \cite{Cha19}, the variance lower bound for $d\ge3$ is suggested by Talagrand
+\cite{Tal95}, Lemma~\ref{lem:anti} is a weak form of a theorem of Erd\H{o}s \cite{Erd45}, and the matching upper bound is due to
+Feng \cite{Feng}. The author directed the work and is responsible for the content of the paper and for decisions
+concerning its dissemination.
+
+\appendix
+\section{Notation}\label{app:notation}
+
+Symbols are listed in the order in which they first appear. A constant whose subscript is the dimension depends on the dimension only.
+
+\begin{longtable}{@{}lp{0.52\textwidth}l@{}}\toprule
+Symbol & Meaning & First appears \\ \midrule\endhead
+$d$ & the dimension, $d\ge2$ & Section~\ref{sec:intro} \\
+$n$ & the number of points, even & Section~\ref{sec:intro} \\
+$X_1,\dots,X_n$ & independent uniform points in $[0,1]^d$ & Section~\ref{sec:intro} \\
+$i$, $j$, $l$ & indices of points or coordinates & Section~\ref{sec:intro} \\
+$H_n$ & the minimum cost of a perfect matching of $X_1,\dots,X_n$ & Section~\ref{sec:intro} \\
+$\Prob$, $\E$, $\Var$, $\Cov$ & probability, expectation, variance, covariance & Section~\ref{sec:intro} \\
+$K_0$ & the universal constant of Feng's upper bound & Section~\ref{sec:intro} \\
+$\kappa_d$ & the constant in Talagrand's suggested lower bound & Section~\ref{sec:intro} \\
+$\mathcal P(d)$, $\mathcal P_+(d)$ & Chatterjee's classes of sampling densities & Section~\ref{sec:intro} \\
+$T_n$, $\delta_n$, $c_1$, $c_2$ & a sequence of random variables, a scale, and the constants of
+\cite[Definition~1.1]{Cha19} & Section~\ref{sec:intro} \\
+$I$ & an interval & Section~\ref{sec:intro} \\
+$C_d$, $n_d$ & the constant and threshold of Theorem~\ref{thm:main} & Theorem~\ref{thm:main} \\
+$x$, $h$ & the left end and the length of an interval & Theorem~\ref{thm:main} \\
+$\R$ & the real line & Theorem~\ref{thm:main} \\
+$a_d$, $n'_d$ & the constant and threshold of Corollary~\ref{cor:fluct} & Corollary~\ref{cor:fluct} \\
+$k$ & $\lfloor n^{1/d}\rfloor$ & Section~\ref{sec:intro} \\
+$P=(p_1,\dots,p_N)$ & a finite family of points, $N$ even & Section~\ref{sec:local} \\
+$L(P)$ & the minimum cost of a perfect matching of $P$ & Section~\ref{sec:local} \\
+$Y$, $y$ & a family of points outside $Q$; a point of it & Section~\ref{sec:local} \\
+$\eps$ & $1/1000$ & Section~\ref{sec:local} \\
+$Q$ & the open cube $(-32,32)^d$ & Section~\ref{sec:local} \\
+$v_1,\dots,v_8$ & the nonzero points of $\{-1,0,1\}^2\times\{0\}^{d-2}$ & Section~\ref{sec:local} \\
+$B(y,r)$ & the closed Euclidean ball of radius $r$ about $y$ & Section~\ref{sec:local} \\
+$z_i$, $P^0$, $P^1$ & small displacements; the compact and the spread arrangement & Lemma~\ref{lem:switch} \\
+$\theta$ & $3/2$ in the proof of Lemma~\ref{lem:switch} & Lemma~\ref{lem:switch} \\
+$\xi$, $\xi'$, $u$, $u'$, $s$, $t$ & points of $P^1$, unit vectors and distances in Step~1 & Lemma~\ref{lem:switch} \\
+$\pi$, $\pi'$, $q$ & a minimum matching, its copy on $P^0\cup Y$, its number of pairs leaving $P^1$ &
+Lemma~\ref{lem:switch} \\
+$w$, $o$ & a point of $Q$; the centre of a cell & Section~\ref{sec:local} \\
+$\Delta_k$ & $1/(512k)$ & Section~\ref{sec:local} \\
+$M$ & $k^d$, the number of cells & Section~\ref{sec:switch} \\
+$D_m$, $o_m$, $\phi_m$ & the cells of side $1/k$, their centres, and the maps from $Q$ onto them &
+Section~\ref{sec:switch} \\
+$m$ & the index of a cell & Section~\ref{sec:switch} \\
+$A$ & the allocation of the points to cells & Section~\ref{sec:switch} \\
+$W_i$, $Z_i$ & the points of a full cell in the coordinates of $Q$; their residuals & Section~\ref{sec:switch} \\
+$\Omega^0_m$, $\Omega^1_m$ & the compact and the spread event of a full cell & Section~\ref{sec:switch} \\
+$\beta_m$, $\beta$ & the bit of an active cell; the vector of bits & Section~\ref{sec:switch} \\
+$G$ & the number of active cells & Section~\ref{sec:switch} \\
+$b$ & $|B(0,\eps)|/64^d$, where $|B(0,\eps)|$ is the volume of the ball & Section~\ref{sec:switch} \\
+$\mathcal F$ & the $\sigma$-field of everything except the bits & Section~\ref{sec:switch} \\
+$f$ & the cost as a function of the bits & Lemma~\ref{lem:bits} \\
+$\rho_d$ & $2b^8/(e\cdot8!)$ & Lemma~\ref{lem:G} \\
+$e$ & the base of the natural logarithm & Lemma~\ref{lem:G} \\
+$\mathcal X_j$, $\Lambda_j$ & the filtration of the first $j$ points and the martingale differences of $G$ &
+Lemma~\ref{lem:G} \\
+$g$, $\Delta$ & the number of bits and the increment in Lemma~\ref{lem:anti} & Lemma~\ref{lem:anti} \\
+$\tau$, $J$, $T_j$ & a uniform permutation, a binomial variable, and the sets of a chain & Lemma~\ref{lem:anti} \\
+$\ell$ & $\lfloor g/2\rfloor$ & Lemma~\ref{lem:anti} \\
+$\rho$ & $\rho_d$ in the proof of Theorem~\ref{thm:main} & Section~\ref{sec:proofs} \\
+$S$ & the sum of the bits & Proposition~\ref{prop:var} \\
+\bottomrule\end{longtable}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Cha19} S. Chatterjee, A general method for lower bounds on fluctuations of random variables, \emph{Ann.
+Probab.} 47 (2019), no.~4, 2140--2171, doi:10.1214/18-AOP1304.
+\bibitem{Erd45} P. Erd\H{o}s, On a lemma of Littlewood and Offord, \emph{Bull. Amer. Math. Soc.} 51 (1945), no.~12,
+898--902.
+\bibitem{Feng} S. Feng, Variance bounds for minimum perfect matching problem by random walk on multinomial
+distribution, arXiv:2610.14337v2, 2026.
+\bibitem{Rhe91} W. T. Rhee, On the fluctuations of the stochastic traveling salesperson problem, \emph{Math. Oper.
+Res.} 16 (1991), no.~3, 482--489, doi:10.1287/moor.16.3.482.
+\bibitem{Rhe94} W. T. Rhee, On the fluctuations of simple matching, \emph{Oper. Res. Lett.} 16 (1994), no.~1, 27--32,
+doi:10.1016/0167-6377(94)90018-3.
+\bibitem{Ste97} J. M. Steele, \emph{Probability theory and combinatorial optimization}, CBMS-NSF Regional Conference
+Series in Applied Mathematics 69, SIAM, Philadelphia, 1997.
+\bibitem{Tal95} M. Talagrand, Concentration of measure and isoperimetric inequalities in product spaces, \emph{Publ.
+Math. Inst. Hautes \'Etudes Sci.} 81 (1995), 73--205.
+\bibitem{Yuk98} J. E. Yukich, \emph{Probability theory of classical Euclidean optimization problems}, Lecture Notes in
+Mathematics 1675, Springer, Berlin, 1998.
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}
+\end{thebibliography}
+
+\end{document}
